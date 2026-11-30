@@ -8,7 +8,7 @@ description: Reverse-lookup glossary that turns a vague description of a web ani
 - Invoke this curated import as `$emil-animation-vocabulary`.
 - Upstream name: `animation-vocabulary`.
 - Upstream author: Emil Kowalski.
-- Exact upstream commit: `c8a79627b59d72d764d6ab6f2c87c09a48169833`.
+- Exact upstream commit: `cdc447ac47ade70daa931b5134a56f9ba0b26e95`.
 - Source metadata and license notice: [references/source.json](references/source.json).
 - New skills, deletions, and license changes remain review-gated.
 
@@ -71,8 +71,6 @@ Output:
 ```
 
 ## Glossary
-
-_A curated snapshot mirroring the project's `/vocabulary` page; keep the two in sync when either changes._
 
 ### Entrances & Exits — how elements appear and disappear
 - **Fade in / Fade out** — Element appears or disappears by changing opacity.
@@ -144,7 +142,7 @@ _A curated snapshot mirroring the project's `/vocabulary` page; keep the two in 
 - **Damping** — How quickly a spring settles. Lower damping means more bounce and oscillation.
 - **Mass** — How heavy the animated element feels. More mass makes it slower and more sluggish.
 - **Bounce** — A spring that overshoots and settles, adding playfulness.
-- **Perceptual duration** — How long a spring feels finished, even though it keeps micro-settling underneath.
+- **Perceptual duration** — How long a spring takes to look finished, even though it keeps micro-settling underneath.
 - **Momentum** — Motion that carries velocity, especially after a drag or interruption.
 - **Velocity** — How fast and in which direction an element is moving. A spring carries it into the next animation when interrupted, so a flicked element keeps its speed.
 - **Interruptible animation** — An animation that can be smoothly redirected mid-flight instead of finishing first.
@@ -176,7 +174,7 @@ _A curated snapshot mirroring the project's `/vocabulary` page; keep the two in 
 - **Dropped frame** — A frame the browser missed its deadline to draw, causing a tiny hitch in motion.
 - **Compositing** — Letting the GPU move or fade an element on its own layer without redoing layout or paint.
 - **will-change** — A CSS hint that an element is about to animate, so the browser can promote it to its own layer ahead of time.
-- **Layout thrashing** — Animating properties like width, height, top, or left that force the browser to recalculate layout every frame, causing jank.
+- **Layout thrashing** — Reading layout (`offsetHeight`, `getBoundingClientRect`) right after writing styles, repeatedly, forcing the browser to recalculate layout synchronously each time.
 
 ### Principles to Know — concepts that guide when and how to animate
 - **Purposeful animation** — Motion should serve a function — orient, give feedback, show relationships — not just decorate.

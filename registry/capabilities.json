@@ -4187,6 +4187,69 @@
     {
       "artifact_type": "skill",
       "audit_status": "reviewed",
+      "canonical_name": "emil-ask-emil",
+      "commands": [
+        "stack.design"
+      ],
+      "context": {
+        "inputs": [
+          "request",
+          "workspace-context"
+        ],
+        "outputs": [
+          "capability-result"
+        ]
+      },
+      "disposition": {
+        "evidence_gap": null,
+        "next_review_trigger": "Reassess on source, export, or runtime-target change.",
+        "status": "keep"
+      },
+      "domain": "design",
+      "family": "design",
+      "lifecycle": "active",
+      "overlaps": [],
+      "ownership": {
+        "package": "imported-skills",
+        "provider": "emil",
+        "source_path": "skills/imported/emil/emil-ask-emil/SKILL.md"
+      },
+      "provenance": {
+        "license": "MIT",
+        "posture": "imported-upstream",
+        "source_identity": "upstream:emil/skills/ask-emil"
+      },
+      "purpose": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+      "role": "leaf",
+      "runtimes": {
+        "publish_targets": [
+          "claude",
+          "codex"
+        ],
+        "supported": [
+          "claude",
+          "codex"
+        ]
+      },
+      "schema_version": 1,
+      "source": {
+        "skill_path": "skills/imported/emil/emil-ask-emil/SKILL.md"
+      },
+      "trust_class": "read-only",
+      "validation": {
+        "evidence": [
+          "reviewed-estate-refactor",
+          "structural-classification",
+          "primary-runtime-parity"
+        ],
+        "status": "validated"
+      },
+      "validation_class": "representative-route",
+      "visibility": "extended"
+    },
+    {
+      "artifact_type": "skill",
+      "audit_status": "reviewed",
       "canonical_name": "emil-ask-sonner",
       "commands": [
         "stack.build"
@@ -4502,6 +4565,69 @@
     {
       "artifact_type": "skill",
       "audit_status": "reviewed",
+      "canonical_name": "emil-gestures",
+      "commands": [
+        "stack.design"
+      ],
+      "context": {
+        "inputs": [
+          "request",
+          "workspace-context"
+        ],
+        "outputs": [
+          "capability-result"
+        ]
+      },
+      "disposition": {
+        "evidence_gap": null,
+        "next_review_trigger": "Reassess on source, export, or runtime-target change.",
+        "status": "keep"
+      },
+      "domain": "design",
+      "family": "design",
+      "lifecycle": "active",
+      "overlaps": [],
+      "ownership": {
+        "package": "imported-skills",
+        "provider": "emil",
+        "source_path": "skills/imported/emil/emil-gestures/SKILL.md"
+      },
+      "provenance": {
+        "license": "MIT",
+        "posture": "imported-upstream",
+        "source_identity": "upstream:emil/skills/gestures"
+      },
+      "purpose": "Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. Use when building or fixing anything the user drags, swipes, flings, holds, or dismisses with a gesture \u2014 drawers, sheets, swipe-to-dismiss toasts and cards, drag-to-reorder, pull-to-refresh, hold-to-confirm \u2014 or when a gesture feels laggy, disconnected from the finger, jumps on release, or can't be caught mid-animation. Triggers on \u2014 gesture, drag, swipe, fling, sheet, snap points, Base UI Drawer, Vaul, Motion drag props, rubber-band, pull to refresh, hold to delete, touch-action, \"doesn't follow my finger\", \"jumps when I let go\", \"can't grab it mid-animation\".",
+      "role": "leaf",
+      "runtimes": {
+        "publish_targets": [
+          "claude",
+          "codex"
+        ],
+        "supported": [
+          "claude",
+          "codex"
+        ]
+      },
+      "schema_version": 1,
+      "source": {
+        "skill_path": "skills/imported/emil/emil-gestures/SKILL.md"
+      },
+      "trust_class": "read-only",
+      "validation": {
+        "evidence": [
+          "reviewed-estate-refactor",
+          "structural-classification",
+          "primary-runtime-parity"
+        ],
+        "status": "validated"
+      },
+      "validation_class": "representative-route",
+      "visibility": "extended"
+    },
+    {
+      "artifact_type": "skill",
+      "audit_status": "reviewed",
       "canonical_name": "emil-improve-animations",
       "commands": [
         "stack.design"
@@ -4549,6 +4675,69 @@
       "schema_version": 1,
       "source": {
         "skill_path": "skills/imported/emil/emil-improve-animations/SKILL.md"
+      },
+      "trust_class": "read-only",
+      "validation": {
+        "evidence": [
+          "reviewed-estate-refactor",
+          "structural-classification",
+          "primary-runtime-parity"
+        ],
+        "status": "validated"
+      },
+      "validation_class": "representative-route",
+      "visibility": "extended"
+    },
+    {
+      "artifact_type": "skill",
+      "audit_status": "reviewed",
+      "canonical_name": "emil-learn-taste",
+      "commands": [
+        "stack.design"
+      ],
+      "context": {
+        "inputs": [
+          "request",
+          "workspace-context"
+        ],
+        "outputs": [
+          "capability-result"
+        ]
+      },
+      "disposition": {
+        "evidence_gap": null,
+        "next_review_trigger": "Reassess on source, export, or runtime-target change.",
+        "status": "keep"
+      },
+      "domain": "design",
+      "family": "design",
+      "lifecycle": "active",
+      "overlaps": [],
+      "ownership": {
+        "package": "imported-skills",
+        "provider": "emil",
+        "source_path": "skills/imported/emil/emil-learn-taste/SKILL.md"
+      },
+      "provenance": {
+        "license": "MIT",
+        "posture": "imported-upstream",
+        "source_identity": "upstream:emil/skills/learn-taste"
+      },
+      "purpose": "Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check.",
+      "role": "leaf",
+      "runtimes": {
+        "publish_targets": [
+          "claude",
+          "codex"
+        ],
+        "supported": [
+          "claude",
+          "codex"
+        ]
+      },
+      "schema_version": 1,
+      "source": {
+        "skill_path": "skills/imported/emil/emil-learn-taste/SKILL.md"
       },
       "trust_class": "read-only",
       "validation": {
@@ -9239,26 +9428,24 @@
       "audit_status": "reviewed",
       "canonical_name": "stageshow",
       "commands": [
-        "stack.design"
+        "stack.build"
       ],
       "context": {
         "inputs": [
           "request",
-          "project-design-contract",
-          "permitted-content"
+          "workspace-context"
         ],
         "outputs": [
-          "product-illustration-source",
-          "verification-limitations"
+          "capability-result"
         ]
       },
       "disposition": {
         "evidence_gap": null,
-        "next_review_trigger": "Revalidate on helper, dependency/browser, safety contract or runtime export changes; rehearse each project copy.",
+        "next_review_trigger": "Reassess on source, export, or runtime-target change.",
         "status": "keep"
       },
-      "domain": "design",
-      "family": "design",
+      "domain": "engineering",
+      "family": "engineering",
       "lifecycle": "active",
       "overlaps": [
         "emil-design-eng",
@@ -9266,8 +9453,8 @@
         "design-intelligence"
       ],
       "ownership": {
-        "package": "imported-skills",
-        "provider": "benjitaylor",
+        "package": "stack",
+        "provider": "stack",
         "source_path": "skills/imported/benjitaylor/stageshow/SKILL.md"
       },
       "provenance": {
@@ -9276,7 +9463,7 @@
         "source_identity": "github:benjitaylor/skills:stageshow@802057409787133703c56001080169e347305572"
       },
       "purpose": "Create authored still or animated product UI illustrations and cursor stories with the pinned Stageshow React kit and permitted references.",
-      "role": "workflow",
+      "role": "leaf",
       "runtimes": {
         "publish_targets": [
           "claude",
@@ -9294,11 +9481,9 @@
       "trust_class": "local-mutation",
       "validation": {
         "evidence": [
-          "skills/imported/benjitaylor/stageshow/STACK-REVIEW.md",
-          "skills/imported/benjitaylor/stageshow/source.json",
-          "tests/test_stageshow_intake.py",
-          "tests/test_stageshow_browser_launcher.py",
-          "artifacts/validation/stageshow/2026-11-09-accepted.json"
+          "reviewed-estate-refactor",
+          "structural-classification",
+          "primary-runtime-parity"
         ],
         "status": "validated"
       },
@@ -10067,7 +10252,7 @@
   "catalog_kind": "stack-capability-catalog",
   "schema_version": 1,
   "summary": {
-    "callable_entrypoint_count": 159,
-    "capability_count": 159
+    "callable_entrypoint_count": 162,
+    "capability_count": 162
   }
 }

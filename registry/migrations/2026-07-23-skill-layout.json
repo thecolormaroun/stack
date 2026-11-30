@@ -332,6 +332,11 @@
       "source": "skills/imported/emil/emil-apple-design/SKILL.md"
     },
     {
+      "canonical_name": "emil-ask-emil",
+      "destination": "skills/imported/emil/emil-ask-emil/SKILL.md",
+      "source": "skills/imported/emil/emil-ask-emil/SKILL.md"
+    },
+    {
       "canonical_name": "emil-ask-sonner",
       "destination": "skills/imported/emil/emil-ask-sonner/SKILL.md",
       "source": "skills/imported/emil/emil-ask-sonner/SKILL.md"
@@ -357,9 +362,19 @@
       "source": "skills/imported/emil/emil-find-animation-opportunities/SKILL.md"
     },
     {
+      "canonical_name": "emil-gestures",
+      "destination": "skills/imported/emil/emil-gestures/SKILL.md",
+      "source": "skills/imported/emil/emil-gestures/SKILL.md"
+    },
+    {
       "canonical_name": "emil-improve-animations",
       "destination": "skills/imported/emil/emil-improve-animations/SKILL.md",
       "source": "skills/imported/emil/emil-improve-animations/SKILL.md"
+    },
+    {
+      "canonical_name": "emil-learn-taste",
+      "destination": "skills/imported/emil/emil-learn-taste/SKILL.md",
+      "source": "skills/imported/emil/emil-learn-taste/SKILL.md"
     },
     {
       "canonical_name": "emil-mobile-native",

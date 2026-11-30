@@ -1,0 +1,15 @@
+{
+  "files": [
+    "skills/learn-taste/SKILL.md"
+  ],
+  "latest_commit": {
+    "sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95"
+  },
+  "license": {
+    "source_file": "LICENSE",
+    "spdx_id": "MIT"
+  },
+  "retained_files": [],
+  "source_repo": "https://github.com/emilkowalski/skills",
+  "upstream_skill_path": "skills/learn-taste"
+}

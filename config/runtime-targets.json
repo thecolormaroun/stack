@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_digest": "be0c7183bfaa8cf8aac3a49f37847e94b3121f8e572689980f7af18f6b82ff65",
+  "catalog_digest": "1185f427b114e875ec475684a461d31ded96ccebcfc38069f360d063715b872e",
   "targets": [
     {
       "name": "claude",

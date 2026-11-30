@@ -1,5 +1,6 @@
 {
   "files": [
+    "skills/blank-page/README.md",
     "skills/blank-page/SKILL.md",
     "skills/blank-page/agents/openai.yaml",
     "skills/blank-page/references/examples.md",
@@ -9,7 +10,7 @@
     "skills/blank-page/scripts/find_refs.py"
   ],
   "latest_commit": {
-    "sha": "cd42b37fa7cd0a5550e51f45cc8f82f63377b98c"
+    "sha": "d266ef5a6711bd857f2b57ffc4d76af5cc574698"
   },
   "license": {
     "source_file": "LICENSE",

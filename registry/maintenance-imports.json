@@ -200,6 +200,10 @@
         {
           "source": "skills/blank-page",
           "target": "skills/imported/stewdio/blank-page"
+        },
+        {
+          "source": "skills/screens-to-video",
+          "target": "skills/imported/stewdio/screens-to-video"
         }
       ]
     }

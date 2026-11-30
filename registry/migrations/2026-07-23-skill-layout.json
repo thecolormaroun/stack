@@ -717,6 +717,11 @@
       "source": "skills/scratch-eval-promotion-gate/SKILL.md"
     },
     {
+      "canonical_name": "screens-to-video",
+      "destination": "skills/imported/stewdio/screens-to-video/SKILL.md",
+      "source": "skills/imported/stewdio/screens-to-video/SKILL.md"
+    },
+    {
       "canonical_name": "ship",
       "destination": "skills/imported/studio/ship/SKILL.md",
       "source": "skills/studio/ship/SKILL.md"

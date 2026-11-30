@@ -139,8 +139,8 @@
       "provider_ref": "StewdioAI/blank-page",
       "pin_source": "registry/upstreams.json:stewdio",
       "provider_id": "stewdio",
-      "target_paths": ["skills/imported/stewdio/blank-page"],
-      "required_exports": ["blank-page"]
+      "target_paths": ["skills/imported/stewdio/blank-page", "skills/imported/stewdio/screens-to-video"],
+      "required_exports": ["blank-page", "screens-to-video"]
     },
     {
       "id": "illo-skill",

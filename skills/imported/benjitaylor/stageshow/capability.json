@@ -3,26 +3,24 @@
   "audit_status": "reviewed",
   "canonical_name": "stageshow",
   "commands": [
-    "stack.design"
+    "stack.build"
   ],
   "context": {
     "inputs": [
       "request",
-      "project-design-contract",
-      "permitted-content"
+      "workspace-context"
     ],
     "outputs": [
-      "product-illustration-source",
-      "verification-limitations"
+      "capability-result"
     ]
   },
   "disposition": {
     "evidence_gap": null,
-    "next_review_trigger": "Revalidate on helper, dependency/browser, safety contract or runtime export changes; rehearse each project copy.",
+    "next_review_trigger": "Reassess on source, export, or runtime-target change.",
     "status": "keep"
   },
-  "domain": "design",
-  "family": "design",
+  "domain": "engineering",
+  "family": "engineering",
   "lifecycle": "active",
   "overlaps": [
     "emil-design-eng",
@@ -30,8 +28,8 @@
     "design-intelligence"
   ],
   "ownership": {
-    "package": "imported-skills",
-    "provider": "benjitaylor",
+    "package": "stack",
+    "provider": "stack",
     "source_path": "skills/imported/benjitaylor/stageshow/SKILL.md"
   },
   "provenance": {
@@ -40,7 +38,7 @@
     "source_identity": "github:benjitaylor/skills:stageshow@802057409787133703c56001080169e347305572"
   },
   "purpose": "Create authored still or animated product UI illustrations and cursor stories with the pinned Stageshow React kit and permitted references.",
-  "role": "workflow",
+  "role": "leaf",
   "runtimes": {
     "publish_targets": [
       "claude",
@@ -58,11 +56,9 @@
   "trust_class": "local-mutation",
   "validation": {
     "evidence": [
-      "skills/imported/benjitaylor/stageshow/STACK-REVIEW.md",
-      "skills/imported/benjitaylor/stageshow/source.json",
-      "tests/test_stageshow_intake.py",
-      "tests/test_stageshow_browser_launcher.py",
-      "artifacts/validation/stageshow/2026-11-09-accepted.json"
+      "reviewed-estate-refactor",
+      "structural-classification",
+      "primary-runtime-parity"
     ],
     "status": "validated"
   },

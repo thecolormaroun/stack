@@ -1,0 +1,27 @@
+{
+  "files": [
+    "skills/screens-to-video/README.md",
+    "skills/screens-to-video/SKILL.md",
+    "skills/screens-to-video/agents/openai.yaml",
+    "skills/screens-to-video/references/channel-notes.md",
+    "skills/screens-to-video/scripts/arena.py",
+    "skills/screens-to-video/scripts/camera.py",
+    "skills/screens-to-video/scripts/crop_drops.py",
+    "skills/screens-to-video/scripts/render.mjs",
+    "skills/screens-to-video/scripts/sheet.py",
+    "skills/screens-to-video/template/BRIEF.md",
+    "skills/screens-to-video/template/film.js",
+    "skills/screens-to-video/template/index.html",
+    "skills/screens-to-video/template/phone.xml"
+  ],
+  "latest_commit": {
+    "sha": "d266ef5a6711bd857f2b57ffc4d76af5cc574698"
+  },
+  "license": {
+    "source_file": "LICENSE",
+    "spdx_id": "MIT"
+  },
+  "retained_files": [],
+  "source_repo": "https://github.com/StewdioAI/blank-page",
+  "upstream_skill_path": "skills/screens-to-video"
+}

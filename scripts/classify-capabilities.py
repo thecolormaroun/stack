@@ -46,7 +46,7 @@ PINNED_DESIGN_IMPORTS = {
     "emil-animate", "emil-animate-expo", "emil-animation-vocabulary", "emil-apple-design", "emil-choreograph",
     "emil-find-animation-opportunities", "emil-improve-animations", "emil-mobile-native", "emil-prototype",
     "emil-remove-animations",
-    "blank-page",
+    "blank-page", "screens-to-video",
 }
 PURPOSE_OVERRIDES = {
     "agent-operating-stack": "Deprecated compatibility alias for the canonical Stack root router.",

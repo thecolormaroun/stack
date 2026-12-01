@@ -1,29 +1,33 @@
-# Gate 3 review handoff
+# Gate 4 final review handoff
 
-Review U6 and U7 on `feat/stack-v2-factory` in
-`~/Projects/stack-v2-worktree`. See [current state](state.md) for verification
-and the Xcode first-launch blocker. Review the [factory skill](../../skills/stack-factory/SKILL.md),
-its platform and Studio contracts, and the [intake skill](../../skills/stack-ingest/SKILL.md).
+Review Stack v2 on local `main` in `~/Projects/stack`. Start with the
+[README](../../README.md), then compare the Gate 4 receipt with the repository
+and host checks below. Publication requires a separate decision.
 
 ```sh
-wc -l scripts/stack.py
-python3 scripts/stack.py validate --refresh-catalog
+git status --porcelain
+git rev-parse HEAD main feat/stack-v2-factory
+wc -l README.md scripts/stack.py
 python3 scripts/stack.py validate
 PYTHONDONTWRITEBYTECODE=1 python3 -W error::ResourceWarning -m unittest discover -s tests -v
-python3 scripts/stack.py update --check
-bash scripts/security/scan-sensitive-content.sh
-gitleaks dir --redact --config .gitleaks.toml .
+python3 scripts/stack.py sync --with-claude --dry-run
+python3 scripts/stack.py doctor --json
+agy plugin list
 ```
 
-The automation backup is in `~/.local/share/stack/archive/2026-12-01-pre-v2/`.
-The prompt checks the isolated clone's `origin/main` and stops before
-maintenance while v2 is absent. Review the local commit and automation
-readback before proceeding to U8, host cutover, or publication.
+Use Codex CLI 0.171+, Node 24, and pnpm 12 on PATH for the host readiness
+check. The final smoke output and commit are recorded in `gate4-codex-report.md`
+beside the Gate 4 prompt. The dedup archive's `manifest.json` maps each retired
+host path to its archived path and records the original target of each symlink.
+
+The Saturday `weekly-design-intelligence-loop` is paused. Monday's
+`update-last30days-skill` stays active and waits for v2 to reach the remote
+before running the isolated maintenance flow. The private pre-v2 archive
+holds both original automation files and restore evidence.
 
 ## Gate 2 pilot reference
 
-Review U4 and U5 on `feat/stack-v2-factory` in
-`~/Projects/stack-v2-worktree`. See [the state file](state.md) for
+Review U4 and U5 in the history of local `main`. See [the state file](state.md) for
 verification and archive evidence and [the decisions file](decisions.md)
 for the Gate 1 curation choices.
 

@@ -1,6 +1,19 @@
-# Stack v2 review state
+# Stack v2 state
 
-## Gate 3 ready for review
+## Gate 4 final review
+
+- U8 covers the local `main` landing, host sync for Antigravity and Codex,
+  Claude Code staging, and retirement of the Saturday job. The
+  [one-page README](../../README.md) is the entry point for both operating modes.
+- Host skill moves and the legacy links are recorded in the private
+  `~/.local/share/stack/archive/2026-12-01-deduped-host-skills/manifest.json`.
+  The pre-v2 restore archive also holds the original Saturday job TOML.
+- Use the [review handoff](handoff.md) for the machine-local verification
+  receipt and the checks that bind it to the landed commit.
+- The Marble Habit Tracker pilot stays in `~/Projects/design-studio-gate2`.
+  `~/Projects/design-studio` contains in-progress portfolio changes.
+
+## Gate 3 evidence
 
 - U6 defines the full factory flow, modular workstreams, and two delivery
   routes. Compound Engineering 3.40.0 resolved the exact web and iOS pack
@@ -25,11 +38,11 @@
   prompt, `gpt-6.2-sol`, and medium reasoning. TOML readback passed and the
   original is in the private archive at
   `update-last30days-skill.automation.toml.bak` (mode `0600`).
-- The primary checkout remains at
+- The primary checkout was at
   `0da4f2e3c8598bbb807db2a90e014366094124eb`. Its NUL-delimited status
-  matches all 399 entries in the archived baseline. Gate 4 awaits review.
+  matched all 399 entries in the archived baseline before cutover.
 
-## Gate 2 ready for review
+## Gate 2 evidence
 
 - U4 extends micro-branch to nine takes, a responsive three-column board, and
   squash delivery to a feature branch. Tests cover branch creation, picking
@@ -52,8 +65,8 @@
   drag, hold, reversal, and cancellation. DialKit saved the collector tray's
   marble scale from 78% to 81% in source and a new browser context rendered
   the saved default.
-- The primary Stack checkout still matches its original 399 porcelain
-  entries and commit `0da4f2e3c8598bbb807db2a90e014366094124eb`. The
+- After Gate 2, the primary Stack checkout still matched its original 399
+  porcelain entries and commit `0da4f2e3c8598bbb807db2a90e014366094124eb`. The
   original Studio checkout matches its pre-U4 status and branch. The
   private snapshot is `~/.local/share/stack/archive/2026-12-01-design-studio-pre-u4/`
   with a verified checksum manifest and mode `0700`.
@@ -88,6 +101,5 @@ covers 5,285 members and preserves symlink targets.
 - Antigravity, Codex, and optional Claude staging can be exercised with a
   temporary home. `doctor` reports host prerequisites independently of the
   staging and pack checks.
-- The current shell resolves Codex CLI 0.164.0 and Node 26.5.0. The doctor
-  targets are Codex CLI 0.171+ and Node 24. Compound Engineering 3.40.0 reports
-  healthy project config and identifies `ast-grep` as an optional missing tool.
+- The doctor targets are Codex CLI 0.171+ and Node 24. Use the desktop Codex
+  binary and the Node 24 and pnpm 12 paths for host verification.

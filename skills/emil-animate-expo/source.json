@@ -1,0 +1,8 @@
+{
+  "upstream": "emil",
+  "url": "https://github.com/emilkowalski/skills.git",
+  "path": "skills/animate-expo",
+  "commit": "c8a79627b59d72d764d6ab6f2c87c09a48169833",
+  "digest": "3c2705eb82ea9143fbad77e61c1c913489e4ffde347cff9aa0f847019b9d5ecb",
+  "license": "MIT"
+}

@@ -1,0 +1,8 @@
+{
+  "upstream": "matt",
+  "url": "https://github.com/mattpocock/skills.git",
+  "path": "skills/engineering/tdd",
+  "commit": "391a2701dd948f94f56a39f7533f8eea9a859c87",
+  "digest": "03c591f9941922a8f59fe86aa224ace8d0a7914ed170be84ceb0fd2a309cdb29",
+  "license": "MIT"
+}

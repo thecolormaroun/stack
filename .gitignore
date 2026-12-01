@@ -1,16 +1,5 @@
-config/settings.local.json
-node_modules/
-.DS_Store
+.local/
+.compound-engineering/*.local.yaml
+.context/
 __pycache__/
-*.py[cod]
-gitleaks-report*.json
-gitleaks-findings*.json
-trufflehog-report*.json
-.gstack/
-.worktrees/
-# U15 owner-local private corpus state.  The repository carries only the
-# public-safe template and schemas; raw rows, checkpoints, and import markers
-# stay outside the checkout.
-bookmark-private-ledger*.sqlite*
-bookmark-source*.sqlite*
-.x-bookmarks-import-state.json
+.DS_Store

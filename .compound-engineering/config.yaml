@@ -1,0 +1,4 @@
+# ce-config-template-version: 3
+packs:
+  - source: packs
+    pack: [design-craft, ios-craft]

@@ -1,0 +1,8 @@
+{
+  "upstream": "emil",
+  "url": "https://github.com/emilkowalski/skills.git",
+  "path": "skills/ask-sonner",
+  "commit": "c8a79627b59d72d764d6ab6f2c87c09a48169833",
+  "digest": "22c60e9333a9ea3703e7f79bdf83cb3dfff05632271063d347511f6bd37061dd",
+  "license": "MIT"
+}

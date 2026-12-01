@@ -1,0 +1,8 @@
+{
+  "upstream": "emil",
+  "url": "https://github.com/emilkowalski/skills.git",
+  "path": "skills/apple-design",
+  "commit": "c8a79627b59d72d764d6ab6f2c87c09a48169833",
+  "digest": "8ee074a8ffbf474b8b8678c2edd69f744e5b8554f2fb6122bf3c969b7b6535cb",
+  "license": "MIT"
+}

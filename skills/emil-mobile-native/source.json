@@ -1,0 +1,8 @@
+{
+  "upstream": "emil",
+  "url": "https://github.com/emilkowalski/skills.git",
+  "path": "skills/mobile-native",
+  "commit": "c8a79627b59d72d764d6ab6f2c87c09a48169833",
+  "digest": "7e1c3f9b795e0c7155d761e5ebfc04556462803a36c0c7e560c724209b2229a4",
+  "license": "MIT"
+}

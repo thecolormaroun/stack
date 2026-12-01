@@ -1,27 +1,38 @@
 # Third-party notices
 
-Stack owns command mappings and package metadata, not the upstream skill implementations. No package manifest in `packages/` copies upstream code.
+Upstream tracking pins and source URLs are recorded in `registry/upstreams.json`.
+Bundled source records identify the revisions used for individual skills.
+Compound Engineering is tracked as a host plugin.
 
-| Provider | Canonical source | Pin | License posture |
+<!-- stack:upstreams -->
+| Upstream | Tracking | License | Commit |
 | --- | --- | --- | --- |
-| Compound Engineering | EveryInc/compound-engineering-plugin | `1a7a4c1e844b55fe74f2aac79d9879cc136fbb5b` | MIT |
-| GStack | garrytan/gstack | `7c9df1c568a9ea745508f679a329332b2c338063` | MIT |
-| Matt Pocock skills | mattpocock/skills | `391a2701dd948f94f56a39f7533f8eea9a859c87` | MIT |
-| David Ondrej skills | davidondrej/skills | `5c99080334072075eb9e0a17837f7d24e4f3e6ae` | MIT |
-| Emil Kowalski skills | emilkowalski/skills | `c8a79627b59d72d764d6ab6f2c87c09a48169833` | MIT |
-| Stewdio blank-page skill | StewdioAI/blank-page | `cd42b37fa7cd0a5550e51f45cc8f82f63377b98c` | MIT |
+| compound-engineering | auto | MIT | `1a7a4c1e844b55fe74f2aac79d9879cc136fbb5b` |
+| emil | auto | MIT | `f8ff3b0a1b6edbad62a6cd7fc0d06ef2a6f7e4ab` |
+| matt | auto | MIT | `391a2701dd948f94f56a39f7533f8eea9a859c87` |
+| ui | pick-only | MIT | `995847c9bde008ff461859f81c9308b3e7524a9c` |
+<!-- /stack:upstreams -->
 
-Stack-Codex is Stack-owned repository content, bundled under `packages/stack-codex/content` so a GitHub clone contains the complete eight-skill package. Its package pin, `483015638591618e884d4c21f1fa037b645bb872e33acf063fa7a5f802c80df3`, is a deterministic SHA-256 digest over sorted relative paths and exact file bytes. It is not an external upstream and does not appear in the third-party table above.
+## Bundled skills and source material
+
+- Emil Kowalski's skills and Matt Pocock's TDD use the MIT notices retained in their bundles.
+- Stewdio's Blank Page retains its MIT license and pinned source record.
+- The UI Skills imports from Ibelick retain the MIT license. The upstream
+  no longer publishes these bundles at its default branch head.
+- Illo is by Trevin Chow. See `skills/illo/NOTICE` and the upstream
+  [Illo license](https://github.com/tmchow/illo-skill/blob/main/LICENSE).
+- The design craft resources keep their source names and attribution. The
+  Transitions.dev corpus has no verified redistribution license. Its source
+  record identifies the reference material and upstream, and its inclusion
+  does not grant rights to copy the examples into a product.
 
 ## Stageshow
 
-The pinned integration in `skills/imported/benjitaylor/stageshow` imports
-Benji Taylor's Stageshow 0.1.0 from `benjitaylor/skills` at
-`802057409787133703c56001080169e347305572`. Its MIT license, upstream notices,
-retained artwork licenses/source records and CC0 photograph attribution remain
-with the import. The MIT license does not cover app-bundle artwork or grant
-trademark rights. App-bundle icons and five official-only brand SVGs are omitted;
-copied phone glyph paths are replaced with independently authored generic
-geometry. `source.json` and `STACK-REVIEW.md` record the exact subset, modifications
-and representative isolated runtime validation. Local compiler/installer receipts
-record managed-runtime availability; dependencies are not bundled into exports.
+`skills/stageshow` contains Benji Taylor's Stageshow 0.1.0, pinned to
+`802057409787133703c56001080169e347305572` of
+[benjitaylor/skills](https://github.com/benjitaylor/skills). Its MIT license,
+upstream notices, separate artwork licenses, source records, and CC0
+photograph attribution remain alongside the assets. App-bundle icons and
+official-only brand artwork were excluded from the import. Generic phone
+glyphs replace the original device paths. See the bundle's
+`NOTICE.md`, `source.json`, and `STACK-REVIEW.md` for the retained subset.

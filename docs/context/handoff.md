@@ -9,7 +9,7 @@ revision.
 ```sh
 wc -l scripts/stack.py
 python3 scripts/stack.py validate
-python3 -m unittest discover -s tests -v
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 bash scripts/security/scan-sensitive-content.sh
 gitleaks dir --redact --config .gitleaks.toml .
 python3 scripts/stack.py update --check

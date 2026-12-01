@@ -9,7 +9,7 @@ choose which skill or pack rule applies.
 - Put situational rules at the top level of `packs/design-craft/` or
   `packs/ios-craft/`. Store reference material under the matching `resources/`.
 - Check changes with `python3 scripts/stack.py validate` and
-  `python3 -m unittest discover -s tests -v`.
+  `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v`.
 - Use a temporary home and stage to test host sync. Ask before live host
   cutover, scheduling, publication, or deployment.
 - Keep private data, secrets, and machine-specific paths out of the repository.

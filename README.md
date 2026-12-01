@@ -6,7 +6,7 @@ records the current build and rollout boundary.
 
 ```sh
 python3 scripts/stack.py validate
-python3 -m unittest discover -s tests -v
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 python3 scripts/stack.py doctor --json
 python3 scripts/stack.py update --check
 ```

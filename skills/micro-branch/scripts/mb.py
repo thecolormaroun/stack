@@ -4,8 +4,8 @@
 A round is one design question. A take is one answer to it, on its own branch
 and worktree, so takes never overwrite each other. Publishing a take builds it,
 snapshots the output and lays it out on a local board, next to the round's other
-takes. Picking a take squash-merges it into trunk and archives the round's takes
-as tags.
+takes. Picking a take squash-merges it into trunk or a delivery branch and
+archives the round's takes as tags.
 
 Every command prints JSON. State, snapshots and the board live in
 <git-common-dir>/micro-branch/, so they are shared by every worktree and never
@@ -31,6 +31,7 @@ import signal
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -39,7 +40,7 @@ from typing import Any, Iterator
 
 STATE_VERSION = 1
 DEFAULT_MAX_TAKES = 4
-MAX_TAKES_CEILING = 8
+MAX_TAKES_CEILING = 9
 BOARD_PORT = 4780
 # Never copied into a frame: repo internals, dependencies, secrets and project config.
 FRAME_IGNORE = (
@@ -287,8 +288,6 @@ class Board:
         board.mkdir(parents=True, exist_ok=True)
         cfg = self.state["config"]
         width, height = int(cfg["frame_width"]), int(cfg["frame_height"])
-        card = 420
-        scale = card / width
         parts = []
         for rnd in reversed(list(self.state["rounds"].values())):
             cards = []
@@ -297,9 +296,9 @@ class Board:
                 src = frame.get("path")
                 status = take["status"]
                 body = (
-                    f'<div class="viewport" style="height:{round(height * scale)}px">'
+                    f'<div class="viewport" style="aspect-ratio:{width}/{height}">'
                     f'<iframe loading="lazy" {self.frame_link(rnd, take, "src")} '
-                    f'style="width:{width}px;height:{height}px;transform:scale({scale:.4f})" '
+                    f'width="{width}" height="{height}" '
                     f'title="{html.escape(label(rnd, take))}"></iframe></div>'
                     if src
                     else '<div class="viewport empty">not published yet</div>'
@@ -318,7 +317,7 @@ class Board:
                 f'<div class="grid">{"".join(cards) or "<p>No takes yet.</p>"}</div></section>'
             )
         title = html.escape(cfg.get("name") or Path(self.repo.main_worktree).name)
-        page = BOARD_TEMPLATE.format(title=title, card=card, body="".join(parts) or "<p>No rounds yet.</p>", updated=now())
+        page = BOARD_TEMPLATE.format(title=title, body="".join(parts) or "<p>No rounds yet.</p>", updated=now())
         (board / "index.html").write_text(page)
         return board / "index.html"
 
@@ -805,22 +804,30 @@ def cmd_open(repo: Repo, args: argparse.Namespace) -> dict[str, Any]:
 
 
 def cmd_publish(repo: Repo, args: argparse.Namespace) -> dict[str, Any]:
-    state = read_state(repo)
-    rnd, take = resolve_take(state, args.take)
-    cfg = state["config"]
-    worktree = Path(take["worktree"])
-    if not worktree.exists():
-        raise MBError(f"take {take['id']} has no worktree", hint=f"run `mb.py open {rnd['id']}/{take['id']}` first")
-    committed = commit_take(worktree, rnd, take, args.message)
-    commit = git("rev-parse", "HEAD", cwd=worktree)
-    log_path = repo.state_dir / "logs" / rnd["id"] / f"{take['id']}.build.log"
-    build = run_build(cfg.get("build"), worktree, take_env(repo, rnd, take), log_path)
-    if not build["ok"]:
-        with locked_state(repo) as fresh:
-            stored = fresh["rounds"][rnd["id"]]["takes"][take["id"]]
-            stored.update(status="broken", commit=commit)
-        raise MBError(f"build failed for {label(rnd, take)}; nothing was published", hint=f"read {log_path}",
-                      log_tail=build["tail"])
+    # Build commands can use resources shared by the repo's worktrees.
+    with locked_state(repo) as state:
+        rnd, take = resolve_take(state, args.take)
+        cfg = state["config"]
+        worktree = Path(take["worktree"])
+        if not worktree.exists():
+            raise MBError(f"take {take['id']} has no worktree", hint=f"run `mb.py open {rnd['id']}/{take['id']}` first")
+        committed = commit_take(worktree, rnd, take, args.message)
+        commit = git("rev-parse", "HEAD", cwd=worktree)
+        log_path = repo.state_dir / "logs" / rnd["id"] / f"{take['id']}.build.log"
+        build = run_build(cfg.get("build"), worktree, take_env(repo, rnd, take), log_path)
+        if build["ok"]:
+            frame, prepared = publish_snapshot(repo, cfg, rnd, take, worktree, commit)
+            take.update(status="published", commit=commit, frame=frame)
+            board = Board(repo, state).ensure()
+            return {"ok": True, "label": label(rnd, take), "committed": committed, "commit": commit, "frame": frame,
+                    "board": board["url"], **if_set("prepared", prepared)}
+        take.update(status="broken", commit=commit)
+    raise MBError(f"build failed for {label(rnd, take)}; nothing was published", hint=f"read {log_path}",
+                  log_tail=build["tail"])
+
+
+def publish_snapshot(repo: Repo, cfg: dict[str, Any], rnd: dict[str, Any], take: dict[str, Any],
+                     worktree: Path, commit: str) -> tuple[dict[str, Any], dict[str, Any]]:
     out_dir = (worktree / cfg["out"]).resolve()
     if not out_dir.is_dir():
         raise MBError(f"build output '{cfg['out']}' does not exist in the take", hint="set the right folder with `mb.py init --out`")
@@ -834,14 +841,9 @@ def cmd_publish(repo: Repo, args: argparse.Namespace) -> dict[str, Any]:
     snapshot.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(out_dir, snapshot, ignore=shutil.ignore_patterns(*FRAME_IGNORE))
     prepared = prepare_snapshot(repo, cfg, snapshot)
-    with locked_state(repo) as fresh:
-        stored = fresh["rounds"][rnd["id"]]["takes"][take["id"]]
-        frame = {"path": str(snapshot.relative_to(repo.state_dir)), "published_at": now(), "commit": commit,
-                 "entry": entry, "view": view}
-        stored.update(status="published", commit=commit, frame=frame)
-        board = Board(repo, fresh).ensure()  # renders the board and starts its server if needed
-    return {"ok": True, "label": label(rnd, take), "committed": committed, "commit": commit, "frame": frame,
-            "board": board["url"], **if_set("prepared", prepared)}
+    frame = {"path": str(snapshot.relative_to(repo.state_dir)), "published_at": now(), "commit": commit,
+             "entry": entry, "view": view}
+    return frame, prepared
 
 
 def commit_take(worktree: Path, rnd: dict[str, Any], take: dict[str, Any], message: str | None) -> bool:
@@ -864,18 +866,43 @@ def run_build(cmd: str | None, worktree: Path, env: dict[str, str], log_path: Pa
     return {"ok": proc.returncode == 0, "tail": (proc.stdout + proc.stderr).strip()[-1500:]}
 
 
-def cmd_pick(repo: Repo, args: argparse.Namespace) -> dict[str, Any]:
-    with locked_state(repo) as state:
-        cfg = state["config"]
-        rnd, take = resolve_take(state, args.take)
-        if rnd["status"] != "open":
-            raise MBError(f"round {rnd['id']} is already {rnd['status']}")
-        trunk = cfg["trunk"]
-        trunk_tree = repo.worktree_for(trunk)
-        if trunk_tree is None:
+@contextlib.contextmanager
+def pick_checkout(repo: Repo, trunk: str, into: str | None) -> Iterator[Path]:
+    if into is None:
+        worktree = repo.worktree_for(trunk)
+        if worktree is None:
             raise MBError(f"trunk '{trunk}' is not checked out anywhere", hint=f"run `git switch {trunk}` in the main checkout")
-        if git("status", "--porcelain", "--untracked-files=no", cwd=trunk_tree):
-            raise MBError(f"trunk checkout {trunk_tree} has uncommitted changes", hint="commit or stash them, then pick again")
+        if git("status", "--porcelain", "--untracked-files=no", cwd=worktree):
+            raise MBError(f"trunk checkout {worktree} has uncommitted changes", hint="commit or stash them, then pick again")
+        yield worktree
+        return
+
+    if git("check-ref-format", "--branch", into, cwd=repo.cwd, check=False) != into:
+        raise MBError(f"'{into}' is not a valid local branch name")
+    if into in {trunk, "main"} or into.startswith("mb/"):
+        raise MBError("--into requires a delivery branch outside main, trunk, and the take namespace")
+    worktree = repo.worktree_for(into)
+    if worktree is not None:
+        if git("status", "--porcelain", cwd=worktree):
+            raise MBError(f"delivery checkout {worktree} has uncommitted changes", hint="commit or stash them, then pick again")
+        yield worktree
+        return
+
+    with tempfile.TemporaryDirectory(prefix="mb-pick-") as directory:
+        worktree = Path(directory) / "delivery"
+        if repo.ref_exists(f"refs/heads/{into}"):
+            git("worktree", "add", str(worktree), into, cwd=repo.cwd)
+        else:
+            git("worktree", "add", "-b", into, str(worktree), f"refs/heads/{trunk}", cwd=repo.cwd)
+        try:
+            yield worktree
+        finally:
+            git("worktree", "remove", str(worktree), cwd=repo.cwd)
+
+
+def merge_pick(repo: Repo, rnd: dict[str, Any], take: dict[str, Any], into: str | None, no_squash: bool,
+               trunk: str) -> str:
+    with pick_checkout(repo, trunk, into) as worktree:
         if Path(take["worktree"]).exists():
             commit_take(Path(take["worktree"]), rnd, take, None)
         others = [t["id"] for t in rnd["takes"].values() if t["id"] != take["id"]]
@@ -885,26 +912,35 @@ def cmd_pick(repo: Repo, args: argparse.Namespace) -> dict[str, Any]:
             f"Micro-Branch-Round: {rnd['id']}\nMicro-Branch-Take: {take['id']}\n"
             f"Micro-Branch-Archive: mb-archive/{rnd['id']}/{take['id']}"
         )
-        if args.no_squash:
-            proc = run(["git", "merge", "--no-ff", "-m", subject + body, take["branch"]], cwd=trunk_tree, check=False)
-        else:
-            proc = run(["git", "merge", "--squash", take["branch"]], cwd=trunk_tree, check=False)
-        if proc.returncode != 0:
-            run(["git", "reset", "--merge"], cwd=trunk_tree, check=False)
-            raise MBError(
-                f"{take['id']} does not merge cleanly into {trunk}; trunk is unchanged",
-                hint=f"in {take['worktree']}, run `git merge {trunk}`, resolve, run `mb.py publish`, then pick again",
-                stderr=(proc.stdout + proc.stderr).strip()[-1500:],
-            )
-        if not args.no_squash:
-            if run(["git", "diff", "--cached", "--quiet"], cwd=trunk_tree, check=False).returncode == 0:
-                raise MBError(f"{take['id']} has no changes against {trunk}", hint="nothing to pick")
-            git("commit", "-q", "-m", subject + body, cwd=trunk_tree)
-        picked_commit = git("rev-parse", "HEAD", cwd=trunk_tree)
+        try:
+            merge = ["--no-ff", "-m", subject + body] if no_squash else ["--squash"]
+            git("merge", *merge, take["branch"], cwd=worktree)
+            if not no_squash:
+                if run(["git", "diff", "--cached", "--quiet"], cwd=worktree, check=False).returncode == 0:
+                    raise MBError(f"{take['id']} has no changes against {into or trunk}", hint="nothing to pick")
+                git("commit", "-q", "-m", subject + body, cwd=worktree)
+        except MBError as error:
+            git("reset", "--merge", cwd=worktree)
+            error.hint = error.hint or f"in {take['worktree']}, merge {into or trunk}, resolve, publish, and pick again"
+            raise
+        return git("rev-parse", "HEAD", cwd=worktree)
+
+
+def cmd_pick(repo: Repo, args: argparse.Namespace) -> dict[str, Any]:
+    with locked_state(repo) as state:
+        cfg = state["config"]
+        rnd, take = resolve_take(state, args.take)
+        if rnd["status"] != "open":
+            raise MBError(f"round {rnd['id']} is already {rnd['status']}")
+        trunk = cfg["trunk"]
+        picked_commit = merge_pick(repo, rnd, take, args.into, args.no_squash, trunk)
         archived = archive_round(repo, rnd, picked=take["id"])
         rnd.update(status="picked", picked=take["id"], picked_commit=picked_commit, closed_at=now())
+        if args.into:
+            rnd["picked_into"] = args.into
         refresh_board(repo, state)
-        return {"ok": True, "round": rnd["id"], "picked": take["id"], "trunk": trunk, "commit": picked_commit, "archived": archived}
+        return {"ok": True, "round": rnd["id"], "picked": take["id"], "trunk": trunk, "into": args.into or trunk,
+                "commit": picked_commit, "archived": archived}
 
 
 def cmd_round_close(repo: Repo, args: argparse.Namespace) -> dict[str, Any]:
@@ -1042,8 +1078,9 @@ def build_parser() -> argparse.ArgumentParser:
     op.add_argument("take")
     op.set_defaults(func=cmd_open)
 
-    pk = sub.add_parser("pick", help="merge a take into trunk and archive its round")
+    pk = sub.add_parser("pick", help="merge a take into trunk or a delivery branch and archive its round")
     pk.add_argument("take")
+    pk.add_argument("--into", metavar="BRANCH", help="deliver to a local branch, creating it from trunk if needed")
     pk.add_argument("--no-squash", action="store_true", help="keep the take's commits with a merge commit")
     pk.set_defaults(func=cmd_pick)
 
@@ -1080,7 +1117,10 @@ BOARD_TEMPLATE = """<!doctype html>
 @media (prefers-color-scheme:dark){{:root{{--bg:#151514;--fg:#ececea;--muted:#9a9a94;--line:#33332f;--card:#1e1e1c;--accent:#7aa7ff;--bad:#fb923c}}}}
 *{{box-sizing:border-box}}body{{margin:0;padding:24px 16px 48px;background:var(--bg);color:var(--fg);font:14px/1.45 ui-sans-serif,system-ui,sans-serif}}
 h1{{font-size:20px;margin:0 0 4px}}h2{{font-size:16px;margin:32px 0 2px}}.meta,.updated{{color:var(--muted);margin:0 0 12px}}
-.grid{{display:flex;flex-wrap:wrap;gap:16px}}.card{{width:{card}px;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}}
+.grid{{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:16px}}
+@media (max-width:960px){{.grid{{grid-template-columns:repeat(2, minmax(0, 1fr))}}}}
+@media (max-width:620px){{.grid{{grid-template-columns:minmax(0, 1fr)}}}}
+.card{{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}}
 .card header,.card footer{{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 12px}}
 .card footer{{color:var(--muted);font-size:12px;border-top:1px solid var(--line)}}.card code{{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .badge{{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--muted)}}
@@ -1089,7 +1129,18 @@ h1{{font-size:20px;margin:0 0 4px}}h2{{font-size:16px;margin:32px 0 2px}}.meta,.
 .viewport{{position:relative;overflow:hidden;border-top:1px solid var(--line);background:#fff}}.viewport iframe{{border:0;transform-origin:0 0;position:absolute;inset:0 auto auto 0}}
 .viewport.empty{{height:120px;display:grid;place-items:center;color:var(--muted);background:transparent}}
 .note{{margin:0;padding:8px 12px 0;color:var(--muted)}}a{{color:var(--accent)}}
-</style></head><body><h1>{title}</h1><p class="updated">Local board · updated {updated} · reload to refresh</p>{body}<script>for(const el of document.querySelectorAll("[data-frame-host]"))el.setAttribute(el.dataset.attr,location.protocol+"//"+el.dataset.frameHost+".localhost:"+location.port+"/"+el.dataset.entry)</script></body></html>
+</style></head><body><h1>{title}</h1><p class="updated">Local board · updated {updated} · reload to refresh</p>{body}<script>
+for (const el of document.querySelectorAll("[data-frame-host]")) {{
+  el.setAttribute(el.dataset.attr, location.protocol + "//" + el.dataset.frameHost + ".localhost:" + location.port + "/" + el.dataset.entry);
+}}
+const frames = new ResizeObserver(entries => {{
+  for (const {{target, contentRect}} of entries) {{
+    const frame = target.firstElementChild;
+    frame.style.transform = `scale(${{contentRect.width / frame.width}})`;
+  }}
+}});
+for (const frame of document.querySelectorAll(".viewport iframe")) frames.observe(frame.parentElement);
+</script></body></html>
 """
 
 if __name__ == "__main__":

@@ -1,4 +1,35 @@
-# Stack v2 Gate 1 state
+# Stack v2 review state
+
+## Gate 2 ready for review
+
+- U4 extends micro-branch to nine takes, a responsive three-column board, and
+  squash delivery to a feature branch. Tests cover branch creation, picking
+  into an existing branch, protection of main, conflict rollback, archive tags,
+  and serialized builds. The SwiftUI tuning sheet typechecked for the iOS
+  Simulator with and without `DEBUG`.
+- Stack validation covers 38 skills and both craft packs. The CLI is 798
+  lines. All 23 stdlib tests passed in 8.938 seconds with Xcode's Git binary
+  directly on PATH. The sensitive-content scan and Gitleaks passed.
+- U5 lives in `~/Projects/design-studio-gate2` on `feat/marble-habit-pilot`
+  at `bbffb81b1de8c32b8a8b34157c6fd37098570e6e`. Studio `pnpm check`,
+  `pnpm typecheck`, and `pnpm build` passed with Node 24 and pnpm 12.16.1.
+  Studio's package boundary exposes `motion/react` through Product's public
+  Motion library. The existing Excalidraw patch uses `pagehide` for its
+  page-exit listener to keep the Canvas console clean in current Chromium.
+- The native Canvas contains six live previews at matched scale. The Open
+  control enters each interactive study. Chromium verified the views at
+  1440×900 and 390×844 with zero console or page errors, visible keyboard
+  focus, completion and undo under both motion preferences, and touch
+  drag, hold, reversal, and cancellation. DialKit saved the collector tray's
+  marble scale from 78% to 81% in source and a new browser context rendered
+  the saved default.
+- The primary Stack checkout still matches its original 399 porcelain
+  entries and commit `0da4f2e3c8598bbb807db2a90e014366094124eb`. The
+  original Studio checkout matches its pre-U4 status and branch. The
+  private snapshot is `~/.local/share/stack/archive/2026-12-01-design-studio-pre-u4/`
+  with a verified checksum manifest and mode `0700`.
+
+## Gate 1 baseline
 
 The Gate 1 review branch is `feat/stack-v2-factory`, based on
 `73136f944db1dd2a1d398a80fe10b7cacf2c6859` from `origin/main`. The primary

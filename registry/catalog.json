@@ -117,7 +117,7 @@
     },
     {
       "name": "explore-directions",
-      "description": "Compare distinct interface directions using shared content and tasks before choosing a direction to refine.",
+      "description": "Build and compare two to nine structurally distinct design directions using live studies at equivalent screen sizes.",
       "core": true
     },
     {
@@ -152,7 +152,7 @@
     },
     {
       "name": "micro-branch",
-      "description": "Iterate on a UI without losing versions. Each attempt (\"take\") lives on its own git branch and worktree, every take is laid out side by side on a local board, and the person can jump back to any take or pick one into trunk. Use when someone says \"try a few versions\", \"give me three takes\", \"micro-branch this\", \"put the versions on a canvas\", \"go back to take 2\", \"build on take 3\", \"pick that one\", or wants design iterations that never overwrite each other. Works in any git repo with a static build or plain HTML, and has a Design Studio preset that opens each frame on one prototype view.",
+      "description": "Iterate on a UI without losing versions. Each attempt (\"take\") lives on its own git branch and worktree, every take is laid out side by side on a local board, and the person can jump back to any take or pick one into trunk or a delivery branch. Use when someone says \"try a few versions\", \"give me three takes\", \"micro-branch this\", \"put the versions on a canvas\", \"go back to take 2\", \"build on take 3\", \"pick that one\", or wants design iterations that never overwrite each other. Works in any git repo with a static build or plain HTML, and has a Design Studio preset that opens each frame on one prototype view.",
       "core": true
     },
     {
@@ -182,7 +182,7 @@
     },
     {
       "name": "stack-polish",
-      "description": "Improve a selected interface through focused layout and motion passes, saved tuning decisions, and platform accessibility checks.",
+      "description": "Finish a selected interface using Emil Kowalski's interaction skills, platform craft rules, and source-backed tuning.",
       "core": true
     },
     {

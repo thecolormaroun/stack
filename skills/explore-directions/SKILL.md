@@ -1,17 +1,33 @@
 ---
 name: explore-directions
-description: Compare distinct interface directions using shared content and tasks before choosing a direction to refine.
+description: Build and compare two to nine structurally distinct design directions using live studies at equivalent screen sizes.
 ---
 
 # Explore Directions
 
-Fix the task, content, example data, and target device. Vary composition,
-interaction, or emphasis so each study answers the brief differently.
+Start with the product task, the decision to make, and a shared set of content,
+states, input methods, and screen sizes. Use `$blank-page` to find analogous
+references outside the product category. Name what each source contributes to
+the study. Use `$cdo` and `packs/design-craft/` to turn those observations into
+a visual and interaction direction. Add `packs/ios-craft/` for iOS and Expo.
 
-Use a local board or spatial design canvas for comparison. For native work,
-use device-sized studies with native navigation, controls, and system chrome.
-Label each direction with the behavior it tests and keep the sources editable.
+Build two to nine editable studies. Distinguish them by layout model,
+interaction metaphor, information hierarchy, and motion posture. Give each
+the same representative task, including its completion and reversal states.
+A palette, typography, or radius swap alone does not make a new direction.
 
-Show the alternatives at equivalent sizes and explain observable tradeoffs.
-Keep alternatives available until the user picks or delegates the selection.
-Record the chosen direction and edits in the project's design document.
+Choose the surface that makes the decision easiest to inspect. See
+[canvas surfaces](references/canvas-surfaces.md) for the authoring and handoff
+steps.
+
+| Surface | Use it to compare |
+| --- | --- |
+| Design Studio Canvas | Live React views at Desktop (1440) and Phone (390), embedded side by side at matched scale |
+| Paper MCP or Figma | Spatial artboards, direct visual edits, and node-level change capture |
+| `$micro-branch` | Changes inside the real web app, using a local three-column board and separate Git worktrees |
+| Native iOS or macOS | Platform controls and gestures in SwiftUI previews or simulator/device snapshot strips |
+
+Present the task, behavior, and trade-off beside each study. Keep all sources
+available for edits. Record the selected direction, exact artifact or commit,
+and accepted edits in `DESIGN.md` once the person chooses or delegates the
+choice.

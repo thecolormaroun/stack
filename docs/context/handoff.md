@@ -1,24 +1,40 @@
-# Gate 1 review handoff
+# Gate 2 review handoff
 
-Review U1 through U3 on `feat/stack-v2-factory`. Use
-[the state file](state.md) for archive evidence and
-[the decisions file](decisions.md) for the curation choices. The owner-local
-`gate1-verification.txt` in the archive records the commands and candidate
-revision.
+Review U4 and U5 on `feat/stack-v2-factory` in
+`~/Projects/stack-v2-worktree`. See [the state file](state.md) for
+verification and archive evidence and [the decisions file](decisions.md)
+for the Gate 1 curation choices.
+
+Open the Studio comparison from the local `feat/marble-habit-pilot` checkout.
+
+```sh
+cd ~/Projects/design-studio-gate2 && PATH="$HOME/.local/share/design-studio-tools/pnpm-12.16.1:/opt/homebrew/opt/node@24/bin:$PATH" HUSKY=0 pnpm dev --host 127.0.0.1 --port 5189 --strictPort
+```
+
+The Canvas route is `/prototypes/s9p9t07b4eah0prh/artifacts/y5fqhz0tzrx71kxt`.
+Open the collector tray to inspect a filled well, the ledger to compare
+the 28-day tracks, and the focus dial to try holding or dragging a marble.
+Each view has its own DialKit group. Use the Canvas Open links for
+interaction and tuning.
+
+The 2× captures are in
+`~/.gemini/antigravity-cli/brain/4d97cb1b-9f2a-412e-a55e-cb4a0c8af702/scratch/pilot-captures/`.
+The folder contains `canvas-overview.png` and
+`take-{1,2,3}-{desktop,phone}.png`.
+
+## Stack verification
 
 ```sh
 wc -l scripts/stack.py
+python3 scripts/stack.py validate --refresh-catalog
 python3 scripts/stack.py validate
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 bash scripts/security/scan-sensitive-content.sh
 gitleaks dir --redact --config .gitleaks.toml .
-python3 scripts/stack.py update --check
 ```
 
-Use a temporary home and stage to test strict Antigravity validation and host
-link targets. The update tests use an isolated bare Git fixture and observe
-the staged branch independently of its caller's checkout. Both Compound Packs
-resolve in the repository and in a linked Git worktree.
+Gate 1's `gate1-verification.txt` remains in the private restore archive.
+Its host staging checks use a temporary home and stage.
 
-Gate 2 begins at U4 after review. The live host cutover, schedule changes, and
-external publication belong to their approved later stages.
+Gate 2 stops for Antigravity review and Maroun's visual sign-off before
+U6 and U7. Host cutover and scheduling are later gate decisions.

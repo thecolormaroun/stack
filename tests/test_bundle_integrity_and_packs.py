@@ -65,6 +65,26 @@ class BundleTests(unittest.TestCase):
                 helper = ROOT / "skills/stageshow/scripts/film.mjs"
                 self.assertIn("Film a stage", run("node", str(helper), "--help", cwd=work))
 
+    def test_factory_binds_platform_gates_and_both_delivery_routes(self):
+        factory = ROOT / "skills/stack-factory"
+        entry = (factory / "SKILL.md").read_text()
+        refs = factory / "references"
+        stages = (refs / "ce-stage-contracts.md").read_text()
+        profiles = (refs / "platform-profiles.md").read_text()
+        studio = (refs / "studio-handoff.md").read_text()
+        for name in ("ce-stage-contracts.md", "platform-profiles.md", "studio-handoff.md"):
+            self.assertIn(f"references/{name}", entry)
+        for marker in ("mode:return-to-caller", "candidate_commit_sha", "main...HEAD",
+                       "mode:agent base:main", "--declared-only", "cross_model_review_mode: off"):
+            self.assertIn(marker, stages)
+        for platform, gate in (("web", "ce-test-browser"), ("ios", "ce-test-xcode"),
+                               ("expo", "ce-test-xcode"), ("macos", "local-mac-app-acceptance")):
+            profile = profiles.split(f"## {platform}\n", 1)[1].split("\n## ", 1)[0]
+            self.assertIn(gate, profile)
+        for marker in ("Studio Handoff Packet", "Save to code", "Canvas Delta", "1440px",
+                       "390px", "mode:return-to-caller"):
+            self.assertIn(marker, studio)
+
     def test_stageshow_keeps_the_verified_asset_set(self):
         stage = ROOT / "skills/stageshow"
         source = json.loads((stage / "source.json").read_text())

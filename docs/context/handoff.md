@@ -1,4 +1,26 @@
-# Gate 2 review handoff
+# Gate 3 review handoff
+
+Review U6 and U7 on `feat/stack-v2-factory` in
+`~/Projects/stack-v2-worktree`. See [current state](state.md) for verification
+and the Xcode first-launch blocker. Review the [factory skill](../../skills/stack-factory/SKILL.md),
+its platform and Studio contracts, and the [intake skill](../../skills/stack-ingest/SKILL.md).
+
+```sh
+wc -l scripts/stack.py
+python3 scripts/stack.py validate --refresh-catalog
+python3 scripts/stack.py validate
+PYTHONDONTWRITEBYTECODE=1 python3 -W error::ResourceWarning -m unittest discover -s tests -v
+python3 scripts/stack.py update --check
+bash scripts/security/scan-sensitive-content.sh
+gitleaks dir --redact --config .gitleaks.toml .
+```
+
+The automation backup is in `~/.local/share/stack/archive/2026-12-01-pre-v2/`.
+The prompt checks the isolated clone's `origin/main` and stops before
+maintenance while v2 is absent. Review the local commit and automation
+readback before proceeding to U8, host cutover, or publication.
+
+## Gate 2 pilot reference
 
 Review U4 and U5 on `feat/stack-v2-factory` in
 `~/Projects/stack-v2-worktree`. See [the state file](state.md) for
@@ -22,7 +44,7 @@ The 2× captures are in
 The folder contains `canvas-overview.png` and
 `take-{1,2,3}-{desktop,phone}.png`.
 
-## Stack verification
+## Gate 2 verification
 
 ```sh
 wc -l scripts/stack.py
@@ -35,6 +57,3 @@ gitleaks dir --redact --config .gitleaks.toml .
 
 Gate 1's `gate1-verification.txt` remains in the private restore archive.
 Its host staging checks use a temporary home and stage.
-
-Gate 2 stops for Antigravity review and Maroun's visual sign-off before
-U6 and U7. Host cutover and scheduling are later gate decisions.

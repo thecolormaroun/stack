@@ -1,21 +1,52 @@
 ---
 name: stack-factory
-description: Frame and route a Stack software build, a stage-specific workstream, or an approved candidate handoff.
+description: Run a local-first web, iOS, Expo, or macOS product build, delegate a single stage, or ship a selected design from an app repository or Design Studio.
 ---
 
 # Stack Factory
 
-Record the user, intended outcome, target platform, and involvement mode.
-Confirm the requested deliverable and any external destination. A reasonable
-default is a local preview for web, Simulator for iOS or Expo, and a packaged
-local app for macOS.
+Record the brief, destination repository, platform, acceptance task, and any
+authorized external target. Infer the platform from the brief or project.
+Default to a web preview, iOS or Expo Simulator, or packaged local Mac app.
+Read [CE stage contracts](references/ce-stage-contracts.md) and the matching
+[platform profile](references/platform-profiles.md) before UI planning.
 
-Use Compound Engineering for requirements and planning. Resolve the relevant
-Compound Packs before design work. For a build, record the base and candidate
-revisions and run finishing before platform verification. Use browser evidence
-for web, Simulator evidence for iOS or Expo, and local app acceptance for macOS.
+## Full
 
-A research, moodboard, polish, or verification request ends at the named
-deliverable. A handoff identifies the candidate commit, diff base, verification
-evidence, and destination. Ask for an external action when its authorization is
-absent. The full stage runner and Studio graduation contract follow this scaffold.
+For `stack-factory full "<brief>"`, run the complete sequence unattended:
+
+1. Frame the user and outcome with `$cpo`. Use `$blank-page` for analogous
+   references and `$cdo` to select a direction. Capture the direction, tokens,
+   interaction, accessibility, and acceptance criteria in `DESIGN.md`.
+2. Run `ce-plan` and commit the design and plan before calling
+   `ce-work mode:return-to-caller <plan>`.
+3. Once work returns, run mandatory Emil-led `$stack-polish` on the working
+   feature. Commit the polished result and record `candidate_commit_sha`.
+4. Review and verify that exact candidate using the CE stage contracts. Open
+   the verified local deliverable. Proceed to a PR, deployment, or TestFlight
+   only when the user authorized that destination for this run.
+
+## Modular workstreams
+
+For `research` or `moodboard`, give parallel read-only subagents distinct
+questions or reference domains. Collect source-attributed findings,
+captures, or studies as isolated artifacts and use one composer to assemble
+the requested brief or canvas. For `polish` or `verify`, delegate independent
+inspection of the selected surface or candidate. One composer owns edits
+during polish and reconciles the receipts during verification. Follow the
+host's delegation policy and work serially if subagents are unavailable.
+Stop at the requested stage and leave downstream stages for their own invocation.
+
+## Send to Ship
+
+Resolve the human-selected take, its saved parameters, and the destination.
+
+- **In-repo app.** Run `mb.py pick <take> --into feat/<slug>` for a
+  micro-branch take. Work from the resulting feature branch, including an
+  existing feature branch when selected. Apply and reload the persisted
+  parameters described in the platform and Studio references. Create a clean
+  `candidate_commit_sha` with a nonempty `main...HEAD` diff, then run review,
+  animation verification, platform QA, and authorized delivery.
+- **Design Studio.** Follow [Studio graduation](references/studio-handoff.md)
+  to deliver a built preview or adapt a handoff packet into a web, native
+  iOS/SwiftUI, or Expo product repository.

@@ -172,12 +172,12 @@
     },
     {
       "name": "stack-factory",
-      "description": "Frame and route a Stack software build, a stage-specific workstream, or an approved candidate handoff.",
+      "description": "Run a local-first web, iOS, Expo, or macOS product build, delegate a single stage, or ship a selected design from an app repository or Design Studio.",
       "core": true
     },
     {
       "name": "stack-ingest",
-      "description": "Triage saved GitHub, article, or bookmark references for approved skill or craft pack additions.",
+      "description": "Triage one or many saved GitHub, X, or article links and apply approved additions to Stack skills, craft packs, or upstream tracking.",
       "core": true
     },
     {

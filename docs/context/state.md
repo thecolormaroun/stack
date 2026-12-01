@@ -1,5 +1,34 @@
 # Stack v2 review state
 
+## Gate 3 ready for review
+
+- U6 defines the full factory flow, modular workstreams, and two delivery
+  routes. Compound Engineering 3.40.0 resolved the exact web and iOS pack
+  sets from temporary feature checkouts. A disposable Vite build served one
+  HTTP 200 route. A keyboard action updated the live result and the candidate
+  remained clean at the tested SHA.
+- The SwiftUI tuning sheet typechecked against the iOS Simulator SDK with
+  `DEBUG` on and off. Xcode returned exit 69 from
+  `xcodebuild -checkFirstLaunchStatus`. Simulator launch and the complete
+  native factory run still need runtime evidence.
+- U7 adds proposal-only intake for GitHub repositories, trees and blobs,
+  X posts, articles, and bookmark files. The offline mixed batch produced
+  eight receipts, including two quarantines and one tracked duplicate. It
+  routed SwiftUI resources to iOS craft, CSS guidance to design craft, and a
+  GitHub link from a post to intake. The Git transfer, per-source size and
+  file limits, and private receipt modes have regression coverage.
+- `stack.py` is 800 lines. All 29 tests passed with
+  `-W error::ResourceWarning`, including the micro-branch server lifecycle.
+  Catalog refresh, validation, upstream check, sensitive-content scan, and
+  Gitleaks passed.
+- The existing Monday 09:00 Codex automation now has the v2 maintenance
+  prompt, `gpt-6.2-sol`, and medium reasoning. TOML readback passed and the
+  original is in the private archive at
+  `update-last30days-skill.automation.toml.bak` (mode `0600`).
+- The primary checkout remains at
+  `0da4f2e3c8598bbb807db2a90e014366094124eb`. Its NUL-delimited status
+  matches all 399 entries in the archived baseline. Gate 4 awaits review.
+
 ## Gate 2 ready for review
 
 - U4 extends micro-branch to nine takes, a responsive three-column board, and

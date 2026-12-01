@@ -328,22 +328,30 @@ class Board:
         if pid and port and pid_alive(pid) and port_open(port):
             return {"url": f"http://127.0.0.1:{port}/board/", "pid": pid, "started": False}
         port = free_port(BOARD_PORT)
-        log = open(self.root / "board.log", "a")
-        proc = subprocess.Popen(
-            [sys.executable, str(Path(__file__).resolve()), "_board-serve", str(self.root), str(port)],
-            stdout=log, stderr=log, stdin=subprocess.DEVNULL, start_new_session=True,
-        )
+        command = [sys.executable, str(Path(__file__).resolve()), "_board-serve", str(self.root), str(port)]
+        # The server outlives the publishing CLI. Close the parent's log after
+        # duplicating its descriptor into the detached process.
+        with open(self.root / "board.log", "a") as log:
+            pid = os.posix_spawn(sys.executable, command, os.environ, setsid=True, file_actions=[
+                (os.POSIX_SPAWN_OPEN, 0, os.devnull, os.O_RDONLY, 0),
+                (os.POSIX_SPAWN_DUP2, log.fileno(), 1),
+                (os.POSIX_SPAWN_DUP2, log.fileno(), 2),
+            ])
         for _ in range(50):
             if port_open(port):
                 break
+            if os.waitpid(pid, os.WNOHANG)[0]:
+                raise MBError("the board server exited", hint="check board.log")
             time.sleep(0.1)
-        self.state["canvas"]["board"] = {"pid": proc.pid, "port": port}
-        return {"url": f"http://127.0.0.1:{port}/board/", "pid": proc.pid, "started": True}
+        self.state["canvas"]["board"] = {"pid": pid, "port": port}
+        return {"url": f"http://127.0.0.1:{port}/board/", "pid": pid, "started": True}
 
     def stop(self) -> dict[str, Any]:
         info = self.state["canvas"].pop("board", None) or {}
         if info.get("pid") and pid_alive(info["pid"]):
             os.kill(info["pid"], signal.SIGTERM)
+            with contextlib.suppress(ChildProcessError):
+                os.waitpid(info["pid"], 0)
             return {"stopped": True}
         return {"stopped": False}
 

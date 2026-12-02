@@ -41,4 +41,8 @@ python3 scripts/stack.py sync
 python3 scripts/stack.py doctor
 ```
 
-To include Claude Code, run `python3 scripts/stack.py sync --with-claude`. In Claude Code, run `/plugin marketplace add EveryInc/compound-engineering-plugin` and then `/plugin install compound-engineering` if needed.
+To include Claude Code, run `python3 scripts/stack.py sync --with-claude` (or set `{"claude": true}` in `~/.config/stack/hosts.json`). In Claude Code, run `/plugin marketplace add EveryInc/compound-engineering-plugin` and then `/plugin install compound-engineering` if needed.
+
+## Extending Stack & Work Machine Setup
+
+For agent operating rules, work-only branch/pack overlays, and step-by-step instructions to add custom MCP-backed skills (e.g., a Mobbin MCP moodboard skill), read [AGENTS.md](AGENTS.md) and the [Agent Customization & Work Setup Guide](docs/agent-customization-guide.md).

@@ -6,10 +6,13 @@ description: Build and compare two to nine structurally distinct design directio
 # Explore Directions
 
 Start with the product task, the decision to make, and a shared set of content,
-states, input methods, and screen sizes. Use `$blank-page` to find analogous
-references outside the product category. Name what each source contributes to
-the study. Use `$cdo` and `packs/design-craft/` to turn those observations into
-a visual and interaction direction. Add `packs/ios-craft/` for iOS and Expo.
+states, input methods, and screen sizes. When a real-app flow or reference MCP
+(such as Mobbin, Paper, or Figma) or custom moodboard skill is available, pull
+category and adjacent flow comparables first, then pair them with `$blank-page`
+analogous references outside the product category so directions stay original.
+Name what each source contributes to the study. Use `$cdo` and
+`packs/design-craft/` to turn those observations into a visual and interaction
+direction. Add `packs/ios-craft/` for iOS and Expo.
 
 Build two to nine editable studies. Distinguish them by layout model,
 interaction metaphor, information hierarchy, and motion posture. Give each

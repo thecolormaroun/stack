@@ -15,9 +15,12 @@ Read [CE stage contracts](references/ce-stage-contracts.md) and the matching
 
 For `stack-factory full "<brief>"`, run the complete sequence unattended:
 
-1. Frame the user and outcome with `$cpo`. Use `$blank-page` for analogous
-   references and `$cdo` to select a direction. Capture the direction, tokens,
-   interaction, accessibility, and acceptance criteria in `DESIGN.md`.
+1. Frame the user and outcome with `$cpo`. Gather real-app flow comparables
+   from any connected UI reference MCP or custom moodboard skill (such as
+   Mobbin) when available, pair with `$blank-page` for outside-category
+   analogous references, and use `$cdo` to select a direction. Capture the
+   direction, tokens, interaction, accessibility, and acceptance criteria in
+   `DESIGN.md`.
 2. Run `ce-plan` and commit the design and plan before calling
    `ce-work mode:return-to-caller <plan>`.
 3. Once work returns, run mandatory Emil-led `$stack-polish` on the working

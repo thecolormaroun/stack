@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/emil-design-eng",
-  "commit": "c8a79627b59d72d764d6ab6f2c87c09a48169833",
-  "digest": "fc9f5d355f83370d84daf979a68b017a53ba91a9bd5aa4a0fd5026c0fb4a71a7",
+  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+  "digest": "5347b900e4348e4bbc2700cccd496702a96ef0aa660a245244187a09d8aa9d12",
   "license": "MIT"
 }

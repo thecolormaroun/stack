@@ -4,14 +4,14 @@
       "url": "https://github.com/EveryInc/compound-engineering-plugin.git",
       "kind": "host-plugin",
       "tracking": "auto",
-      "pin": "1a7a4c1e844b55fe74f2aac79d9879cc136fbb5b",
+      "pin": "2346bcd68bb2958fc6404e894ecf1f98ceb44e45",
       "license": "MIT",
       "license_sha256": "61d89de7646effdaba2d0a4ab7bd0eba60b4094b83efe5bc73c7940e43e93fc6"
     },
     "emil": {
       "url": "https://github.com/emilkowalski/skills.git",
       "tracking": "auto",
-      "pin": "f8ff3b0a1b6edbad62a6cd7fc0d06ef2a6f7e4ab",
+      "pin": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
       "license": "MIT",
       "license_sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
       "discover_new": true,
@@ -26,7 +26,7 @@
     "matt": {
       "url": "https://github.com/mattpocock/skills.git",
       "tracking": "auto",
-      "pin": "391a2701dd948f94f56a39f7533f8eea9a859c87",
+      "pin": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
       "license": "MIT",
       "license_sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
       "include": [

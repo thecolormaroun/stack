@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/pick-ui-library",
-  "commit": "c8a79627b59d72d764d6ab6f2c87c09a48169833",
-  "digest": "1c800247076c15db664bbf57ec8efe7ccac94acadd2609e251fad275362d98ed",
+  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+  "digest": "e36d7c61e9f6fa0c4b52a17043e5e942d81aab6159585156f8bba63dedeb3966",
   "license": "MIT"
 }

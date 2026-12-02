@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/improve-animations",
-  "commit": "c8a79627b59d72d764d6ab6f2c87c09a48169833",
-  "digest": "3f5afba07e424f794b4504b9df0ae0d262e240b982d1cc3c6e952b08f7127761",
+  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+  "digest": "4966aa9e28535a6a16790aa26e16aa24bb8f24a6b1d80c461fdfa3de538af26f",
   "license": "MIT"
 }

@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/apple-design",
-  "commit": "c8a79627b59d72d764d6ab6f2c87c09a48169833",
-  "digest": "8ee074a8ffbf474b8b8678c2edd69f744e5b8554f2fb6122bf3c969b7b6535cb",
+  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+  "digest": "020bfa4723d70d6014e6080041339c76661a7e792f867be2d574d48ff9c4733f",
   "license": "MIT"
 }

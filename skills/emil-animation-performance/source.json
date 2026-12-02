@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/animation-performance",
-  "commit": "c8a79627b59d72d764d6ab6f2c87c09a48169833",
-  "digest": "a6a213d7578944a5f0bbb37b96fd75874fe7629c412022f68bf0449d56430aab",
+  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+  "digest": "b6fb3a7774d5d23c186e0d0a910640463541a48362ac594ada7b629a3e6474f5",
   "license": "MIT"
 }

@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/choreograph",
-  "commit": "c8a79627b59d72d764d6ab6f2c87c09a48169833",
-  "digest": "e6212f6abd8111fd69e64b484415cfadda95580146028394962cb7c3e128dc3a",
+  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+  "digest": "922fc5c73c0d0396c75cb3250ccbae571e2cdcc97fec16ab420091b18579ea44",
   "license": "MIT"
 }

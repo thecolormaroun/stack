@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/review-animations",
-  "commit": "c8a79627b59d72d764d6ab6f2c87c09a48169833",
-  "digest": "0df29ffbc97b769f909cce48a173e1abf234a94edcf8e9cd44066bf8c504c819",
+  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+  "digest": "857d6b735a95c4b236c539727796527f11a8ec8b31004ce082b9b198ca55fa72",
   "license": "MIT"
 }

@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/learn-taste",
-  "commit": "f8ff3b0a1b6edbad62a6cd7fc0d06ef2a6f7e4ab",
-  "digest": "d9f48d1bb3c8bc7472588dd5b86612edd56ad73fba83395598bdeb676067ed85",
+  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+  "digest": "42626bb92c3deabf7ffce3f7343b9c9e0ae2b4b3d9aa950c05c48557829623f6",
   "license": "MIT"
 }

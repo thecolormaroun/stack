@@ -1,18 +1,6 @@
-# Source Metadata
-
-- Imported skill: `$matt-tdd`
-- Upstream skill name: `tdd`
-- Upstream repo: https://github.com/mattpocock/skills
-- Upstream path: `skills/engineering/tdd`
-- Inspected commit: `391a2701dd948f94f56a39f7533f8eea9a859c87`
-- License: MIT
-
-## License Notice
-
-```text
 MIT License
 
-Copyright (c) 2026 Matt Pocock
+Copyright (c) 2026 Emil Kowalski
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -31,4 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-```

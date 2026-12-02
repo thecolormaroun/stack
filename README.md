@@ -1,7 +1,7 @@
 # Stack v2
 
 - Build with [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin) 3.39+ for planning, implementation, and review.
-- Choose from [38 flat skills](skills/), with 20 core bundles and 18 Emil Kowalski web and native bundles. Impeccable is retired.
+- Choose from [39 flat skills](skills/), with 20 core bundles and 19 Emil Kowalski web and native bundles. Impeccable is retired.
 - Load [Design Craft](packs/design-craft/) for universal and web guidance and [iOS Craft](packs/ios-craft/) for SwiftUI, Apple HIG, and Expo.
 
 ## Delegated mode · Software Factory

@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/animate-expo",
-  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-  "digest": "20db302dcf2c1fe5222ec7fb388878ac79871b9d8266d3de666c9c5789b6a364",
+  "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+  "digest": "f382c9d2d0eb460c46125035b332ac1c40afbc3fa947059e58d4579c7eee97e1",
   "license": "MIT"
 }

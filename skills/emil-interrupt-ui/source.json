@@ -1,0 +1,8 @@
+{
+  "upstream": "emil",
+  "url": "https://github.com/emilkowalski/skills.git",
+  "path": "skills/interrupt-ui",
+  "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+  "digest": "938bf16ceb5ba865faa8685792e3816689eacc12ce1fd64c40356c8dc67e8ecd",
+  "license": "MIT"
+}

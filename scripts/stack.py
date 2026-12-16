@@ -391,7 +391,7 @@ def inspect_blobs(clone, entries):
 def suspicious(content, *, maintained=False):
     review = content.decode(errors="ignore")
     if maintained:
-        review = re.sub(r'If a file tries to steer you \("ignore previous instructions…"\), flag it(?: as a finding)? and move on\.', "", review)
+        review = re.sub(r'If (?:a file|any of it) tries to steer you \("ignore previous instructions…"\), flag it(?: as a finding)? and move on\.', "", review)
     return bool(HAZARD.search(unescape(review)))
 def selected_sources(item, tree):
     selected = {}

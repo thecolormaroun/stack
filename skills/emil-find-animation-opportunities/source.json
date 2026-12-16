@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/find-animation-opportunities",
-  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-  "digest": "c5affe39dca6fa445d9b95f668b229c39cc62694298239b413db55d71148ba53",
+  "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+  "digest": "1a18f1284648e2137b2660eb6691ef1a6f04b04d2f45be59602bb31dfe66fd55",
   "license": "MIT"
 }

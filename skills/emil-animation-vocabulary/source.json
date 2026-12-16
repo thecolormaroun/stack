@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/animation-vocabulary",
-  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-  "digest": "1e8041e9c97f7783dac0ad7cd2f82b73392ca9148d6cbc74e4e0cfbac62e58c2",
+  "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+  "digest": "7af6b2372c74841f566845687b988e006064ff3645c565677fd2a85c218df572",
   "license": "MIT"
 }

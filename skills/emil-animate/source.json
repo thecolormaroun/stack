@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/animate",
-  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-  "digest": "7da892c1e741496049f6727a7132ecf5a1ccbc29b69466a3f7c07a817269b821",
+  "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+  "digest": "9ea72b5e82f4f99477259948c47c0dffc7f0d1300f7320c9d6d6bb21287e414f",
   "license": "MIT"
 }

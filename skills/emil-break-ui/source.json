@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/break-ui",
-  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-  "digest": "9606b2c10ec05aa704fdbc65718bca8c4f8c0db1190f30e0648a1c01c59f52ca",
+  "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+  "digest": "7cae3364a9a2dcb561e991ee08054e2a7c5a3846e9c2a9da69596e4f3b9fbea6",
   "license": "MIT"
 }

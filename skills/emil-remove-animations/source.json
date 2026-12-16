@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/remove-animations",
-  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-  "digest": "9e002f5d18086e1ccbdf74fcb986b1b628b8c310a27b01909cfa184ecc7cf024",
+  "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+  "digest": "aa92007a4e373d6283116bb57d602d92670f114365863c623dd18e8aab6da66b",
   "license": "MIT"
 }

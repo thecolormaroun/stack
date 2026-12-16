@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/mobile-native",
-  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-  "digest": "7110932388768266113fdb2b427fe8b72c7e98e280a243268f51d8443f2414c0",
+  "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+  "digest": "b9d91b606e89bf8f4e22ec46b470a046fc295233c20b380bbc853eb613ec2656",
   "license": "MIT"
 }

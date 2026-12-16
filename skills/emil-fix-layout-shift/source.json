@@ -1,0 +1,8 @@
+{
+  "upstream": "emil",
+  "url": "https://github.com/emilkowalski/skills.git",
+  "path": "skills/fix-layout-shift",
+  "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+  "digest": "19bfdcb340d094aa2b7d81423210eed566fb58bb1bd9946c73f11ff22a57a616",
+  "license": "MIT"
+}

@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/ask-emil",
-  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-  "digest": "a6050fcacb12683d203107249de88e6170125f3378b7e8e1575adf92ec2c2e17",
+  "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+  "digest": "ed8854cd719d2d6974d069f5708d87a4ea0773f614fe4a13e8c8358bc0dae14d",
   "license": "MIT"
 }

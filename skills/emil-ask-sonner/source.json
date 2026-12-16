@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/ask-sonner",
-  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-  "digest": "372f0b7a6e77276974989d6e1f38c901eb5cb0e20b4e3d54e4ea98f9b6680a31",
+  "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+  "digest": "b2863c400fd92268be8c96ef658609bc25ebc8ca65ce17b18598b7d09cabcb56",
   "license": "MIT"
 }

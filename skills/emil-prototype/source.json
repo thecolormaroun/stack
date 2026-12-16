@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/prototype",
-  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-  "digest": "156e5fce5e01b9127c359c6ff7d8b7319bb5235f936f3ae2427ba34302c394cd",
+  "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+  "digest": "7a33bd4f89715255dda424179a010c077d581633b7fe5e3ef9a821f5661535b4",
   "license": "MIT"
 }

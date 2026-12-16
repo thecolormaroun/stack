@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/write-swift",
-  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-  "digest": "0beae75d2836a0b65547b32d6c19cc327b043e56003d40769d9434edb718b67f",
+  "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+  "digest": "61a407624a8eb082ab622dacf5271643579de6cf886ad2597dcf6fec3db3ba10",
   "license": "MIT"
 }

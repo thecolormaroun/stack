@@ -2,7 +2,7 @@
   "upstream": "emil",
   "url": "https://github.com/emilkowalski/skills.git",
   "path": "skills/gestures",
-  "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-  "digest": "2a6c42c29662a060b9d643230840ccbe50063f1433bc3baef6e061d5eaba8ba4",
+  "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+  "digest": "15bf2df06a17dd5e59e0129a7c25c183614b882b36c21b067285a193caad0bfa",
   "license": "MIT"
 }

@@ -7,9 +7,9 @@ Compound Engineering is tracked as a host plugin.
 <!-- stack:upstreams -->
 | Upstream | Tracking | License | Commit |
 | --- | --- | --- | --- |
-| compound-engineering | auto | MIT | `2346bcd68bb2958fc6404e894ecf1f98ceb44e45` |
-| emil | auto | MIT | `cdc447ac47ade70daa931b5134a56f9ba0b26e95` |
-| matt | auto | MIT | `fe3b143d813e0d9f0b22531e4e4c5f239745d643` |
+| compound-engineering | auto | MIT | `6ac8fc35e542f97f803031191513d17d99ba4999` |
+| emil | auto | MIT | `8660acef2380863cd8a6f40febd208e4f396d0d2` |
+| matt | auto | MIT | `4cf254eb8ad1036500595515332f8b3030c25cce` |
 | ui | pick-only | MIT | `995847c9bde008ff461859f81c9308b3e7524a9c` |
 <!-- /stack:upstreams -->
 
